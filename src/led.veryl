@@ -1,0 +1,27 @@
+// Based on https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/examples/led.html
+
+module led (
+    clk: input clock,
+    rst_i: input reset,
+    led: output logic<6>,   // 6 LEDS pin
+) {
+    var counter: logic<24>;
+
+    always_ff (clk, rst_i) {
+        if_reset {
+            counter = 0;
+        } else if counter <: 1349_9999 {    // 0.5s delay
+            counter = counter + 1;
+        } else {
+            counter = 0;
+        }
+    }
+
+    always_ff (clk, rst_i) {
+        if_reset {
+            led = 6'b111110;
+        } else if counter == 1349_9999 {    // 0.5s delay
+            led = {led[4:0], led[5]};
+        }
+    }
+}

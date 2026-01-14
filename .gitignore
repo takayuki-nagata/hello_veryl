@@ -1,0 +1,22 @@
+# Build output
+.build/
+/target
+/dependencies
+*.f
+
+# Verilator
+obj_dir/
+
+# Python / Cocotb
+__pycache__/
+sim_build/
+results.xml
+*.pyc
+
+# Simulation Waveforms
+*.vcd
+*.fst
+
+# FPGA Build Artifacts
+*.fs
+*.json
